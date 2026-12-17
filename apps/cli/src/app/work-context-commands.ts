@@ -20,11 +20,11 @@ const listCommand = (kind: WorkContextKind) =>
   ).pipe(Command.withDescription(`List ${kind}s`));
 
 export const projects = Command.make('projects').pipe(
-  Command.withDescription('Projects (read-only in this app version)'),
+  Command.withDescription('Projects (read-only)'),
   Command.withSubcommands([listCommand('project')]),
 );
 
 export const tags = Command.make('tags').pipe(
-  Command.withDescription('Tags (read-only in this app version)'),
+  Command.withDescription('Tags (read-only)'),
   Command.withSubcommands([listCommand('tag')]),
 );
