@@ -12,7 +12,7 @@ describe.skipIf(process.platform === 'win32')('compiled sp', () => {
     await Promise.all([
       Bun.write(`${folder}/bunfig.toml`, 'preload = ["./preload.ts"]\n'),
       Bun.write(`${folder}/preload.ts`, 'console.log("preloaded");\n'),
-      Bun.write(`${folder}/.env`, `XDG_CONFIG_HOME=${folder}/from-dotenv\n`),
+      Bun.write(`${folder}/.env`, 'SP_HOST=from-dotenv.invalid\n'),
     ]);
   });
 
@@ -25,8 +25,8 @@ describe.skipIf(process.platform === 'win32')('compiled sp', () => {
     await Bun.$`bun run build --outfile ${binary}`
       .cwd(`${import.meta.dir}/../..`)
       .quiet();
-    // No token file exists, so sp stops before any request and names the
-    // path it looked in, which shows whether the .env set XDG_CONFIG_HOME.
+    // Without SP_HOST, sp looks for the token on this machine, finds none,
+    // and stops before any request.
     const { stdout, stderr } =
       await Bun.$`env -i HOME=${folder} ${binary} status`
         .cwd(folder)
@@ -34,6 +34,7 @@ describe.skipIf(process.platform === 'win32')('compiled sp', () => {
         .quiet();
     const output = `${stdout}${stderr}`;
     expect(output).not.toContain('preloaded');
-    expect(output).toContain(`${folder}/.config/superProductivity`);
+    expect(output).toContain('TokenUnavailable');
+    expect(output).not.toContain('from-dotenv');
   });
 });
