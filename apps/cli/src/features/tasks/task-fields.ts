@@ -14,6 +14,7 @@ export type TaskFieldOptions = {
   readonly isDone?: boolean | undefined;
   readonly estimate?: string | undefined;
   readonly projectId?: string | undefined;
+  readonly isBacklog?: boolean | undefined;
   readonly tagIds?: ReadonlyArray<string> | undefined;
   readonly due?: string | null | undefined;
   readonly deadline?: string | null | undefined;
@@ -82,6 +83,7 @@ export const buildTaskFields = (
       ...present('notes', options.notes),
       ...present('isDone', options.isDone),
       ...present('projectId', options.projectId),
+      ...present('isBacklog', options.isBacklog),
       ...present('tagIds', options.tagIds && [...options.tagIds]),
       ...(yield* parsed(options.estimate, (estimate) =>
         Result.map(parseDuration(estimate), (ms) => ({ timeEstimate: ms })),

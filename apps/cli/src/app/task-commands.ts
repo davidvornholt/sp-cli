@@ -27,6 +27,7 @@ import {
   repeatedString,
   resolveOptional,
   taskId,
+  toggle,
 } from './command-inputs';
 import { runApi } from './root';
 import { time } from './task-time-command';
@@ -130,6 +131,10 @@ const add = Command.make(
       'project',
       'Project id or title (default: the inbox)',
     ),
+    backlog: flag(
+      'backlog',
+      "Put the task in the project's backlog; needs --project",
+    ),
     tag: repeatedString('tag', 'Tag id or title; repeat for several'),
     parent: optionalString('parent', 'Create as a subtask of this task id'),
     notes: optionalString(
@@ -148,16 +153,22 @@ const add = Command.make(
       Effect.gen(function* () {
         if (
           Option.isSome(options.parent) &&
-          (Option.isSome(options.project) || options.tag.length > 0)
+          (Option.isSome(options.project) ||
+            options.tag.length > 0 ||
+            options.backlog)
         ) {
           return yield* fail(
-            'subtasks inherit the project and tags of their parent; drop --project and --tag',
+            'subtasks inherit the project and tags of their parent; drop --project, --tag, and --backlog',
           );
+        }
+        if (options.backlog && Option.isNone(options.project)) {
+          return yield* fail('--backlog needs --project');
         }
         const fieldOptions: TaskFieldOptions = {
           notes: yield* readOptionalMarkdown(options.notes),
           estimate: Option.getOrUndefined(options.estimate),
           projectId: yield* resolveOptional('project', options.project),
+          isBacklog: options.backlog || undefined,
           tagIds:
             options.tag.length > 0
               ? yield* resolveAll('tag', options.tag)
@@ -232,6 +243,10 @@ const update = Command.make(
       'project',
       'Move to this project (id or title); not for subtasks',
     ),
+    backlog: toggle(
+      'backlog',
+      "Move to the project's backlog, or with --no-backlog back to its regular list; not for subtasks",
+    ),
     tag: repeatedString(
       'tag',
       'Replace all tags with these (id or title); repeat for several',
@@ -265,6 +280,7 @@ const update = Command.make(
           isDone: options.done || (options.undone ? false : undefined),
           estimate: Option.getOrUndefined(options.estimate),
           projectId: yield* resolveOptional('project', options.project),
+          isBacklog: Option.getOrUndefined(options.backlog),
           tagIds: yield* changedTagIds(
             options.id,
             options.tag,
