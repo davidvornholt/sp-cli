@@ -35,7 +35,7 @@ export const parseDuration = (
 
 const pad = (value: number): string => String(value).padStart(2, '0');
 
-export const formatDay = (date: Date): string =>
+const formatDay = (date: Date): string =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 const dayPattern = /^(?<year>\d{4})-(?<month>\d{2})-(?<date>\d{2})$/u;

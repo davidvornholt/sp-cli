@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import process from 'node:process';
 import { Result } from 'effect';
 import {
-  formatDay,
   parseDateTime,
   parseDay,
   parseDuration,
@@ -129,11 +128,5 @@ describe('parseDay', () => {
   it('keeps days and rejects times', () => {
     expect(parseDay('today', now)).toEqual(Result.succeed('2026-10-04'));
     expect(Result.isFailure(parseDay('2026-10-06T08:00', now))).toBe(true);
-  });
-});
-
-describe('formatDay', () => {
-  it('pads months and days', () => {
-    expect(formatDay(local('2026-01-05T00:00'))).toBe('2026-01-05');
   });
 });
