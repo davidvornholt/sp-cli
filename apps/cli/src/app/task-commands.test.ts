@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
-// biome-ignore lint/correctness/noNodejsModules: silences the JSON that output.ts writes to stdout
 import process from 'node:process';
 import { BunServices } from '@effect/platform-bun';
 import { ConfigProvider, Effect } from 'effect';

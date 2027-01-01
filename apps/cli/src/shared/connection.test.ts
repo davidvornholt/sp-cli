@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
-// biome-ignore lint/correctness/noNodejsModules: reads the OS to skip the POSIX shell tests on Windows
 import process from 'node:process';
 import { BunServices } from '@effect/platform-bun';
 import { ConfigProvider, Effect, Layer } from 'effect';

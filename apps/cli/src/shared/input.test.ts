@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
-// biome-ignore lint/correctness/noNodejsModules: sets TZ so the daylight saving tests run in Berlin time on any machine
 import process from 'node:process';
 import { Result } from 'effect';
 import {
