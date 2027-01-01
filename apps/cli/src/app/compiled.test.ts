@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
-// biome-ignore lint/correctness/noNodejsModules: reads the OS to skip this test on Windows, which has no mktemp or env -i
 import process from 'node:process';
 
 // Agents run sp inside repositories that other people wrote, so the compiled
